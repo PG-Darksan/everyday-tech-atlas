@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>身近な技術の仕組み図鑑 — バーコードの秘密からQR・Suica・GPS・暗号まで | Everyday Tech Atlas</title>
+  <meta
+    name="description"
+    content="JANバーコードのパリティ隠し・逆さま読取の秘密、QRコードの1:1:3:1:1と30%誤り訂正、Suicaの0.1秒発電、GPSの相対性理論、ノイズキャンセリング、公開鍵暗号など、世の中の公開されている面白い技術の仕組みを図解と6つの動く実験室で解き明かすインタラクティブ図鑑。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="身近な技術の仕組み図鑑 — Everyday Tech Atlas" />
+  <meta
+    property="og:description"
+    content="バーコードの秘密・QRコード・Suica・GPS相対論・Luhn検証・ノイズキャンセリング・公開鍵暗号を、図解と6つの動く実験室で触って学べるWebサイト。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/everyday-tech-atlas/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="身近な技術の仕組み図鑑 トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="36" height="36" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">身近な技術の仕組み図鑑</span>
+          <span class="brand-sub">Everyday Tech Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#encyclopedia">全18技術図鑑</a>
+        <a class="nav-link" href="#labs">動く実験室 (6)</a>
+        <a class="nav-link" href="#matrix">公開規格一覧</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-visitor-chip" id="header-visitor-chip" href="#visitor-counter" title="サイト累計来客数（クリックで詳細へ）">
+          <span class="vc-dot-mini" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>検索</span>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav class="mobile-drawer-nav" aria-label="モバイルナビゲーション">
+        <a href="#encyclopedia">01. 全18技術図鑑</a>
+        <a href="#labs">02. 動く実験室（6シミュレーター）</a>
+        <a href="#matrix">03. 公開規格・比較マトリクス</a>
+        <a href="#quiz-glossary">04. クイズ20問・用語辞典</a>
+        <a href="#visitor-counter">来客数カウンター</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section: Editorial Monograph Spread + Live JAN-13 Specimen -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">PUBLIC ENGINEERING SECRETS · 公開技術の解体新書</p>
+          <h1 class="hero-title">
+            毎日使っているのに意外と知らない、<br />
+            <span class="accent-underline">世の中の面白い技術</span>の仕組み。
+          </h1>
+          <p class="hero-lead">
+            「12桁分の幅しかないJANバーコードにどうやって13桁を隠しているのか？」<br />
+            「QRコードはなぜ30%破れても読めるのか？」「GPSに相対性理論が必要な理由とは？」——
+            ISO・RFC・IEEEなどで公開されている人類の天才的な工夫を、図解と<strong>6つの動く実験室</strong>で解き明かします。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-vermilion" href="#labs" id="hero-start-lab-btn" data-jump-lab="lab-barcode">
+              バーコード解剖ラボを試す →
+            </a>
+            <a class="btn btn-secondary" href="#encyclopedia" id="hero-browse-catalog-btn">
+              全18技術の図鑑を見る
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-num">18</span>
+              <span class="metric-label">公開技術の仕組み図解</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">6</span>
+              <span class="metric-label">触って試せる動く実験室</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">20問 / 36語</span>
+              <span class="metric-label">技術クイズ &amp; 規格辞典</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Specimen right in the Hero -->
+        <aside class="hero-specimen" aria-label="JAN-13 バーコードのパリティ隠し実演">
+          <div class="specimen-head">
+            <span class="specimen-label">SPECIMEN 01 · ISO/IEC 15420</span>
+            <span class="specimen-stamp" id="hero-specimen-stamp">先頭「4」= LGLLGG</span>
+          </div>
+
+          <div class="hero-barcode-stage" id="hero-barcode-stage"></div>
+
+          <div class="hero-parity-strip" id="hero-parity-strip" aria-label="左6桁のL/Gパリティ配列"></div>
+
+          <p class="specimen-caption" id="hero-specimen-caption">
+            先頭の「4」（日本JAN）はバーとして描かれず、左6桁のパリティ配列「LGLLGG」に暗号のように隠されています。
+          </p>
+
+          <div class="specimen-controls">
+            <div class="specimen-presets">
+              <button type="button" class="filter-pill is-active" data-hero-code="4901777018884">日本JAN (49)</button>
+              <button type="button" class="filter-pill" data-hero-code="0012345678905">米国UPC互換 (0)</button>
+              <button type="button" class="filter-pill" data-hero-code="9784003101018">書籍ISBN (978)</button>
+            </div>
+            <a class="btn btn-ghost btn-xs" href="#labs" data-jump-lab="lab-barcode">詳しく解剖 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: 18-Technology Encyclopedia -->
+    <section class="section" id="encyclopedia">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 · TECHNOLOGY ENCYCLOPEDIA</p>
+            <h2 class="section-title">公開されている面白い技術の仕組み図鑑（全18選）</h2>
+            <p class="section-desc">
+              各カードをクリックすると、技術構造の模式図・ステップ解体・「ここが天才！」設計の秘訣・豆知識を詳しく読めます。
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-row" id="catalog-filter-row" role="group" aria-label="技術分野で絞り込む"></div>
+          <div class="catalog-search-wrap">
+            <svg class="catalog-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="catalog-search-input"
+              class="catalog-search-input"
+              placeholder="キーワードで絞り込み（例：バーコード, QR, 相対論, 渦電流）"
+              aria-label="技術図鑑を絞り込み検索"
+            />
+          </div>
+        </div>
+
+        <div class="tech-grid" id="tech-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 1: HisatorNotebook (PR) -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="72"
+              height="72"
+              alt="HisatorNotebook 公式アイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">調べた技術の仕組み・PDF資料・学習動画・資格対策を、1つのノートに体系化。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、思考の速度で広がる階層マインドマップ・自由ノート・PDF直接ペン書き込み・広告なしの集中動画学習・3大AI（ChatGPT / Gemini / Claude）連携・317資格試験対策を1つに統合したオールインワン・ワークスペース。気になる技術の仕組みやエンジニアリングの知識整理に最適です。
+            </p>
+            <ul class="sponsor-points">
+              <li>マインドマップ ＆ 2分割・4画面分割</li>
+              <li>PDF直接書き込み ＆ Office / Markdown 編集</li>
+              <li>3大AI ＆ 317資格試験対策・性能比較</li>
+              <li>広告なしの集中YouTube動画学習</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Section 2: 6 Real Interactive Tech Labs -->
+    <section class="section section-alt" id="labs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 · INTERACTIVE ENGINEERING LABS</p>
+            <h2 class="section-title">触って仕組みを暴く「動く技術実験室」（全6ラボ）</h2>
+            <p class="section-desc">
+              すべて疑似アニメーションではなく、実際の国際規格（ISO/IEC 15420・18004・7812・相対論方程式・モジュラーべき乗・Web Audio）をブラウザ上でリアルタイム計算しています。
+            </p>
+          </div>
+        </div>
+
+        <div class="labs-tabs" role="tablist" aria-label="技術実験室の切り替え">
+          <button type="button" class="lab-tab-btn is-active" role="tab" aria-selected="true" data-lab-tab="lab-barcode" id="tab-lab-barcode">
+            <span class="lab-tab-num">LAB 01</span>
+            <span class="lab-tab-name">JAN-13 バーコード解剖</span>
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="lab-qr" id="tab-lab-qr">
+            <span class="lab-tab-num">LAB 02</span>
+            <span class="lab-tab-name">QR 1:1:3:1:1 &amp; 損傷耐性</span>
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="lab-luhn" id="tab-lab-luhn">
+            <span class="lab-tab-num">LAB 03</span>
+            <span class="lab-tab-name">クレカ Luhn 検証機</span>
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="lab-anc" id="tab-lab-anc">
+            <span class="lab-tab-num">LAB 04</span>
+            <span class="lab-tab-name">ANC 逆位相波形＆音</span>
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="lab-dh" id="tab-lab-dh">
+            <span class="lab-tab-num">LAB 05</span>
+            <span class="lab-tab-name">公開鍵鍵交換 (DH)</span>
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="lab-gps" id="tab-lab-gps">
+            <span class="lab-tab-num">LAB 06</span>
+            <span class="lab-tab-name">GPS 相対性理論ズレ</span>
+          </button>
+        </div>
+
+        <div class="lab-stage">
+          <!-- LAB 01: JAN-13 Barcode Dissector -->
+          <div class="lab-panel" id="lab-barcode" role="tabpanel" aria-labelledby="tab-lab-barcode">
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">LAB 01 · JAN-13 バーコード完全解剖 ＆ レーザー走査シミュレーター</h3>
+                <p class="lab-panel-sub">
+                  任意の12〜13桁を入力して、本物のJAN-13バーコードを生成。各バーをクリックすると7ビット符号（L/G/R）と白黒幅比を解析でき、逆さまスキャンやレーザー反射波形も体験できます。
+                </p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-vermilion btn-sm" id="bc-scan-btn">赤色レーザー走査 ▶</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="bc-flip-btn">180° 逆さまスキャン検証</button>
+              </div>
+            </div>
+
+            <div class="lab-split">
+              <div>
+                <div class="barcode-canvas-box" id="bc-canvas-box">
+                  <div id="bc-svg-holder"></div>
+                  <div class="bc-laser-beam" id="bc-laser-beam" aria-hidden="true"></div>
+                </div>
+
+                <div
+                  id="bc-flip-banner"
+                  hidden
+                  style="background:var(--accent-vermilion-soft);border-left:4px solid var(--accent-vermilion);padding:12px 14px;border-radius:0 8px 8px 0;font-size:0.84rem;line-height:1.65;margin-bottom:14px;"
+                ></div>
+
+                <div class="bc-inspector-card" id="bc-inspector"></div>
+
+                <div class="instrument-screen">
+                  <div class="instrument-screen-head">
+                    <span>OPTICAL REFLECTANCE WAVEFORM (95 MODULES)</span>
+                    <span>HIGH=白反射(0) / LOW=黒吸収(1)</span>
+                  </div>
+                  <canvas id="bc-waveform-canvas" style="width:100%;height:86px;"></canvas>
+                </div>
+              </div>
+
+              <div class="lab-controls-box">
+                <div class="control-group">
+                  <label class="control-label" for="bc-input">
+                    <span>JAN / EAN-13 コード（12桁または13桁の数字）</span>
+                  </label>
+                  <input type="text" id="bc-input" class="text-input" maxlength="13" inputmode="numeric" value="4901777018884" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label"><span>プリセットで比較</span></div>
+                  <div class="filter-row">
+                    <button type="button" class="filter-pill" data-bc-preset="4901777018884">日本JAN 49…</button>
+                    <button type="button" class="filter-pill" data-bc-preset="4512345678906">日本JAN 45…</button>
+                    <button type="button" class="filter-pill" data-bc-preset="9784003101018">書籍ISBN 978…</button>
+                    <button type="button" class="filter-pill" data-bc-preset="0012345678905">米国UPC互換 0…</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;">
+                    <input type="checkbox" id="bc-colorize-chk" checked />
+                    <span>左6桁の L（紺・奇）／G（朱・偶）パリティを色分け表示</span>
+                  </label>
+                </div>
+
+                <div class="control-group" style="background:#fff;border:1px solid var(--line-subtle);border-radius:8px;padding:12px;">
+                  <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:4px;">先頭1桁のパリティ隠し解読</div>
+                  <div id="bc-parity-reveal" style="font-size:0.88rem;line-height:1.6;"></div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>チェックディジット検算（Mod 10 / ウェイト 1・3）</span>
+                  </div>
+                  <div class="checkdigit-breakdown" id="bc-cd-grid"></div>
+                  <div class="cd-status is-valid" id="bc-cd-summary"></div>
+                  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-xs" id="bc-break-btn">末尾を1ずらして誤りテスト</button>
+                    <button type="button" class="btn btn-primary btn-xs" id="bc-fix-btn">正しいチェックディジットに修復</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 02: QR Code Lab -->
+          <div class="lab-panel" id="lab-qr" role="tabpanel" aria-labelledby="tab-lab-qr" hidden>
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">LAB 02 · QRコード「1:1:3:1:1」走査 ＆ リード・ソロモン損傷耐性ラボ</h3>
+                <p class="lab-panel-sub">
+                  実際の21×21（バージョン1）QR構造にリード・ソロモン符号と8種ISOマスクを実装。走査角度を変えても比率が変わらない事実と、キャンバスをドラッグして汚したときの復元限界を確かめられます。
+                </p>
+              </div>
+            </div>
+
+            <div class="lab-split">
+              <div class="qr-stage-wrap">
+                <div class="qr-canvas-holder">
+                  <canvas id="qr-canvas" width="360" height="360" aria-label="インタラクティブQRコード構造キャンバス"></canvas>
+                </div>
+                <div class="qr-legend">
+                  <span class="qr-legend-item"><span class="qr-swatch" style="background:#C63D2A;"></span>ファインダ (1:1:3:1:1)</span>
+                  <span class="qr-legend-item"><span class="qr-swatch" style="background:#1A6B60;"></span>タイミング</span>
+                  <span class="qr-legend-item"><span class="qr-swatch" style="background:#9E6B1E;"></span>フォーマット情報</span>
+                  <span class="qr-legend-item"><span class="qr-swatch" style="background:#1B4965;"></span>データ＋RS符号</span>
+                  <span class="qr-legend-item"><span class="qr-swatch" style="background:#E8B931;"></span>汚れ／ロゴ損傷</span>
+                </div>
+                <p style="font-size:0.8rem;color:var(--ink-muted);margin:0;text-align:center;">
+                  ヒント：QRのデータ部分（紺色マス）をクリック・ドラッグすると「汚れや傷」を描けます！
+                </p>
+              </div>
+
+              <div class="lab-controls-box">
+                <div class="control-group">
+                  <label class="control-label" for="qr-angle-slider">
+                    <span>① ファインダ走査線の角度</span>
+                    <span class="mono" id="qr-angle-val">25°</span>
+                  </label>
+                  <input type="range" id="qr-angle-slider" class="range-input" min="0" max="180" step="1" value="25" />
+                  <div
+                    class="mono"
+                    id="qr-ratio-readout"
+                    style="margin-top:6px;padding:8px 10px;border-radius:6px;background:#fff;border:1px solid var(--line-subtle);font-size:0.82rem;color:var(--accent-vermilion);font-weight:600;"
+                  ></div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="qr-mask-select">
+                    <span>② ISO/IEC 18004 マスクパターン切替（0〜7）</span>
+                  </label>
+                  <select id="qr-mask-select" class="text-input" style="font-size:0.86rem;letter-spacing:0;">
+                    <option value="0">Mask 0: (r + c) % 2 === 0（市松模様）</option>
+                    <option value="1">Mask 1: r % 2 === 0（横縞）</option>
+                    <option value="2" selected>Mask 2: c % 3 === 0（3列縦縞）</option>
+                    <option value="3">Mask 3: (r + c) % 3 === 0（斜め縞）</option>
+                    <option value="4">Mask 4: (⌊r/2⌋ + ⌊c/3⌋) % 2 === 0</option>
+                    <option value="5">Mask 5: (r*c)%2 + (r*c)%3 === 0</option>
+                    <option value="6">Mask 6: ((r*c)%2 + (r*c)%3) % 2 === 0</option>
+                    <option value="7">Mask 7: ((r+c)%2 + (r*c)%3) % 2 === 0</option>
+                  </select>
+                  <div style="font-size:0.8rem;color:var(--ink-secondary);margin-top:6px;">
+                    白黒偏りペナルティ評価：<strong class="mono" id="qr-penalty-val"></strong>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer;">
+                    <input type="checkbox" id="qr-layer-chk" checked />
+                    <span>構造レイヤーをカラー表示する（OFFで実物の白黒表示）</span>
+                  </label>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>③ 損傷シミュレーション ＆ 誤り訂正レベル判定</span>
+                    <span class="mono" id="qr-damage-pct">0.0%</span>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <button type="button" class="btn btn-secondary btn-xs" id="qr-logo-btn">中央に企業ロゴを重ねる（約17%隠す）</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="qr-clear-btn">汚れをすべて修復</button>
+                  </div>
+                  <div class="ecc-bars" id="qr-ecc-grid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 03: Credit Card Luhn Algorithm -->
+          <div class="lab-panel" id="lab-luhn" role="tabpanel" aria-labelledby="tab-lab-luhn" hidden>
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">LAB 03 · クレジットカード「Luhn（ルーン）アルゴリズム」即時検証ラボ</h3>
+                <p class="lab-panel-sub">
+                  数学検証用の架空テスト番号でLuhn検算を分解表示します。どの数字マスでも1クリックで+1して誤り検出を確かめられ、有名な唯一の転置盲点「09 ↔ 90」も実験できます。
+                </p>
+              </div>
+              <span class="spec-chip" id="luhn-brand">Visa 形式</span>
+            </div>
+
+            <div class="lab-controls-box" style="margin-bottom:16px;">
+              <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;">
+                <div style="flex:1 1 280px;">
+                  <label class="control-label" for="luhn-input">
+                    <span>検証用テスト番号（12〜16桁・実在口座番号は入力しないでください）</span>
+                  </label>
+                  <input type="text" id="luhn-input" class="text-input" maxlength="22" inputmode="numeric" />
+                </div>
+                <div class="filter-row">
+                  <button type="button" class="filter-pill" data-luhn-preset="4532015112830366">Visaテスト</button>
+                  <button type="button" class="filter-pill" data-luhn-preset="5425233430109903">Masterテスト</button>
+                  <button type="button" class="filter-pill" data-luhn-preset="3528000000000007">JCBテスト</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:4px;">
+              各桁カードをクリックすると値が+1され、1桁誤り検出をテストできます（青背景＝右から偶数番目の ×2 対象、金背景＝末尾チェックディジット）：
+            </div>
+            <div class="luhn-digits-grid" id="luhn-digits-grid"></div>
+
+            <div class="cd-status is-valid" id="luhn-status" style="margin-bottom:14px;"></div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="luhn-swap-btn">隣り合う2桁（7・8桁目）を入れ替えテスト</button>
+              <button type="button" class="btn btn-vermilion btn-sm" id="luhn-blind-btn">有名な唯一の盲点「09 ↔ 90」を入れ替える！</button>
+              <button type="button" class="btn btn-primary btn-sm" id="luhn-fix-btn">末尾チェックディジットを自動修復</button>
+            </div>
+          </div>
+
+          <!-- LAB 04: Active Noise Cancellation -->
+          <div class="lab-panel" id="lab-anc" role="tabpanel" aria-labelledby="tab-lab-anc" hidden>
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">LAB 04 · ノイズキャンセリング「逆位相」波形合成 ＆ 実音体験ラボ</h3>
+                <p class="lab-panel-sub">
+                  「音に逆位相の音を足して無音にする」破壊的干渉をリアルタイム可視化。DSP処理遅延を少し増やして周波数を上げると、なぜ高音が消えにくくなるかが一目で体感できます。
+                </p>
+              </div>
+              <button type="button" class="btn btn-vermilion btn-sm" id="anc-audio-btn">🔊 実際の音で打ち消しを体験する</button>
+            </div>
+
+            <div class="lab-split">
+              <div class="instrument-screen">
+                <div class="instrument-screen-head">
+                  <span>REAL-TIME ACOUSTIC INTERFERENCE OSCILLOSCOPE</span>
+                  <span>c = 343 m/s</span>
+                </div>
+                <canvas id="anc-canvas" aria-label="ノイズキャンセリング波形オシロスコープ"></canvas>
+                <div class="anc-readout-row">
+                  <div class="anc-readout">
+                    <div class="anc-readout-label">実効位相差（遅延込み）</div>
+                    <div class="anc-readout-val" id="anc-eff-phase" style="color:#4CC9F0;">180.0°</div>
+                  </div>
+                  <div class="anc-readout">
+                    <div class="anc-readout-label">騒音低減効果</div>
+                    <div class="anc-readout-val" id="anc-db-val" style="color:#34D399;">-40 dB 以下</div>
+                  </div>
+                  <div class="anc-readout">
+                    <div class="anc-readout-label">鼓膜に届く残存振幅</div>
+                    <div class="anc-readout-val" id="anc-remain-val" style="color:#F4F1EA;">0%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-controls-box">
+                <div class="control-group">
+                  <div class="control-label"><span>環境音プリセット</span></div>
+                  <div class="filter-row">
+                    <button type="button" class="filter-pill" data-anc-preset data-anc-freq="110" data-anc-lat="0.10">飛行機エンジン (110Hz)</button>
+                    <button type="button" class="filter-pill" data-anc-preset data-anc-freq="220" data-anc-lat="0.15">電車走行音 (220Hz)</button>
+                    <button type="button" class="filter-pill" data-anc-preset data-anc-freq="880" data-anc-lat="0.50">話し声+遅延 (880Hz)</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="anc-phase-slider">
+                    <span>ANC 逆位相オフセット（180°で完全反転）</span>
+                    <span class="mono" id="anc-phase-val">180°</span>
+                  </label>
+                  <input type="range" id="anc-phase-slider" class="range-input" min="0" max="360" step="1" value="180" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="anc-freq-slider">
+                    <span>騒音の周波数</span>
+                    <span class="mono" id="anc-freq-val">120 Hz</span>
+                  </label>
+                  <input type="range" id="anc-freq-slider" class="range-input" min="80" max="1200" step="10" value="120" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="anc-latency-slider">
+                    <span>DSP 処理遅延（わずかな遅れが高音に効く！）</span>
+                    <span class="mono" id="anc-latency-val">0.00 ms</span>
+                  </label>
+                  <input type="range" id="anc-latency-slider" class="range-input" min="0" max="1.2" step="0.05" value="0" />
+                </div>
+
+                <div
+                  id="anc-insight"
+                  style="background:#fff;border-left:3px solid var(--accent-navy);padding:11px 13px;border-radius:0 6px 6px 0;font-size:0.84rem;line-height:1.65;color:var(--ink-primary);"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 05: Diffie-Hellman Key Exchange -->
+          <div class="lab-panel" id="lab-dh" role="tabpanel" aria-labelledby="tab-lab-dh" hidden>
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">LAB 05 · ディフィー・ヘルマン鍵交換「盗聴者の前で秘密を作る」実験室</h3>
+                <p class="lab-panel-sub">
+                  真ん中に盗聴者Eveが座って公開情報をすべて丸見えで傍受しているのに、AliceとBobが絵の具と素数剰余演算だけで完全に同じ共通秘密鍵に到達する様子をリアルタイム確認できます。
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="dh-random-btn">秘密鍵をランダム生成 ↻</button>
+            </div>
+
+            <div class="lab-controls-box">
+              <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px;">
+                <div>
+                  <label class="control-label" for="dh-prime-select"><span>公開素数 p ＆ 底 g（全員公開）</span></label>
+                  <select id="dh-prime-select" class="text-input" style="font-size:0.88rem;letter-spacing:0;">
+                    <option value="23,5" selected>p = 23, g = 5（教科書モデル）</option>
+                    <option value="97,5">p = 97, g = 5</option>
+                    <option value="257,3">p = 257, g = 3</option>
+                    <option value="997,7">p = 997, g = 7</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="control-label" for="dh-alice-slider"><span>Alice の秘密の整数 a（非公開）</span></label>
+                  <input type="range" id="dh-alice-slider" class="range-input" min="2" max="20" step="1" value="6" />
+                </div>
+                <div>
+                  <label class="control-label" for="dh-bob-slider"><span>Bob の秘密の整数 b（非公開）</span></label>
+                  <input type="range" id="dh-bob-slider" class="range-input" min="2" max="20" step="1" value="15" />
+                </div>
+              </div>
+            </div>
+
+            <div class="dh-actors-grid">
+              <div class="dh-card" id="dh-alice-box"></div>
+              <div class="dh-card is-eve" id="dh-eve-box"></div>
+              <div class="dh-card" id="dh-bob-box"></div>
+            </div>
+          </div>
+
+          <!-- LAB 06: GPS Relativity Clock Drift -->
+          <div class="lab-panel" id="lab-gps" role="tabpanel" aria-labelledby="tab-lab-gps" hidden>
+            <div class="lab-panel-head">
+              <div>
+                <h3 class="lab-panel-title">LAB 06 · GPS「アインシュタイン相対性理論の時計ズレ」シミュレーター</h3>
+                <p class="lab-panel-sub">
+                  衛星の軌道高度を変えながら、特殊相対性理論（速度による遅れ）と一般相対性理論（重力差による進み）のバランスと、補正を切ったときの東京駅基準の測位ズレを実計算します。
+                </p>
+              </div>
+            </div>
+
+            <div class="lab-split">
+              <div class="instrument-screen">
+                <div class="instrument-screen-head">
+                  <span>GPS RELATIVISTIC POSITION DRIFT RADAR</span>
+                  <span>ORIGIN: TOKYO STATION</span>
+                </div>
+                <canvas id="gps-canvas" aria-label="GPS相対性理論ズレのレーダー可視化"></canvas>
+                <div class="anc-readout-row">
+                  <div class="anc-readout">
+                    <div class="anc-readout-label">特殊相対論 (速度)</div>
+                    <div class="anc-readout-val" id="gps-sr-val" style="color:#4CC9F0;">-7.1 μs/日</div>
+                  </div>
+                  <div class="anc-readout">
+                    <div class="anc-readout-label">一般相対論 (重力)</div>
+                    <div class="anc-readout-val" id="gps-gr-val" style="color:#F2B84B;">+45.7 μs/日</div>
+                  </div>
+                  <div class="anc-readout">
+                    <div class="anc-readout-label">累積測位ズレ</div>
+                    <div class="anc-readout-val" id="gps-err-val" style="color:#F87171;">11.5 km</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-controls-box">
+                <div class="control-group">
+                  <div class="control-label"><span>軌道プリセット</span></div>
+                  <div class="filter-row">
+                    <button type="button" class="filter-pill" data-gps-alt="408">ISS (408km)</button>
+                    <button type="button" class="filter-pill" data-gps-alt="3185">相殺点 (3,185km)</button>
+                    <button type="button" class="filter-pill" data-gps-alt="20200">GPS衛星 (20,200km)</button>
+                    <button type="button" class="filter-pill" data-gps-alt="35786">静止衛星 (35,786km)</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="gps-alt-slider">
+                    <span>衛星の軌道高度</span>
+                    <span class="mono" id="gps-alt-val">20,200 km</span>
+                  </label>
+                  <input type="range" id="gps-alt-slider" class="range-input" min="400" max="36000" step="100" value="20200" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="gps-days-slider">
+                    <span>補正なしの経過日数</span>
+                    <span class="mono" id="gps-days-val">1 日経過</span>
+                  </label>
+                  <input type="range" id="gps-days-slider" class="range-input" min="1" max="10" step="1" value="1" />
+                </div>
+
+                <div class="control-group" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;background:#fff;border:1px solid var(--line-subtle);padding:10px 12px;border-radius:8px;">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;white-space:nowrap;">
+                    <input type="checkbox" id="gps-corr-toggle" />
+                    <span>相対論クロック補正を ON</span>
+                  </label>
+                  <span class="mono" style="font-size:0.8rem;color:var(--ink-muted);white-space:nowrap;">合計差: <strong id="gps-net-val"></strong></span>
+                </div>
+
+                <div
+                  id="gps-note"
+                  style="background:#fff;border-left:3px solid var(--accent-vermilion);padding:11px 13px;border-radius:0 6px 6px 0;font-size:0.84rem;line-height:1.65;"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comparison & Public Standards Matrix -->
+    <section class="section" id="matrix">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 · STANDARDS &amp; MECHANISMS MATRIX</p>
+            <h2 class="section-title">公開規格・仕組み横断一覧表</h2>
+            <p class="section-desc">
+              国際標準（ISO/IEC・RFC・IEEE・JIS）と各技術の「なるほどポイント」を一望できます。技術名をクリックすると詳細図解が開きます。
+            </p>
+          </div>
+          <div class="filter-row" id="matrix-filter-row" role="group" aria-label="一覧表の分野絞り込み"></div>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>技術名称</th>
+                <th>分野</th>
+                <th>主な公開規格・根拠</th>
+                <th>面白さの核心</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 20-Question Trivia Quiz & 36-Term Glossary -->
+    <section class="section section-alt" id="quiz-glossary">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">04 · QUIZ &amp; TECHNICAL GLOSSARY</p>
+            <h2 class="section-title">仕組み理解度クイズ（全20問）＆ 技術用語辞典</h2>
+            <p class="section-desc">
+              バーコードのL/GパリティからQRの1:1:3:1:1、Luhnの盲点、GPS相対論、CDのインターリーブまで、明日誰かに話したくなる雑学を試しましょう。
+            </p>
+          </div>
+        </div>
+
+        <div class="qg-tabs" role="tablist" aria-label="クイズと用語辞典の切り替え">
+          <button type="button" class="qg-tab-btn is-active" data-qg-tab="quiz">実戦クイズ（全20問）</button>
+          <button type="button" class="qg-tab-btn" data-qg-tab="glossary">技術・規格辞典（36語）</button>
+        </div>
+
+        <!-- Quiz Pane -->
+        <div id="qg-pane-quiz">
+          <div class="quiz-card">
+            <div class="quiz-toolbar">
+              <div class="filter-row" role="group" aria-label="クイズ出題分野">
+                <button type="button" class="filter-pill is-active" data-quiz-cat="すべて">すべて (20)</button>
+                <button type="button" class="filter-pill" data-quiz-cat="コード・識別">コード・識別</button>
+                <button type="button" class="filter-pill" data-quiz-cat="無線・センサー">無線・センサー</button>
+                <button type="button" class="filter-pill" data-quiz-cat="音・映像・圧縮">音・映像・圧縮</button>
+                <button type="button" class="filter-pill" data-quiz-cat="暗号・認証">暗号・認証</button>
+                <button type="button" class="filter-pill" data-quiz-cat="機械・物理・インフラ">機械・物理</button>
+              </div>
+              <div class="mono" style="display:flex;gap:14px;font-size:0.84rem;font-weight:600;">
+                <span id="quiz-counter-label" style="color:var(--ink-muted);">第 1 問 / 全 20 問</span>
+                <span id="quiz-score-label" style="color:var(--accent-teal);">正解 0 問</span>
+              </div>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+            <div id="quiz-stage"></div>
+          </div>
+        </div>
+
+        <!-- Glossary Pane -->
+        <div id="qg-pane-glossary" hidden>
+          <div class="catalog-toolbar" style="margin-bottom:18px;">
+            <div class="catalog-search-wrap" style="flex:1 1 360px;">
+              <svg class="catalog-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="glossary-search-input"
+                class="catalog-search-input"
+                placeholder="技術用語・英語名・規格を検索（例：パリティ, ガロア体, DCT, TOTP, 渦電流）"
+                aria-label="用語辞典を検索"
+              />
+            </div>
+            <span class="mono" id="glossary-count-label" style="font-size:0.84rem;color:var(--ink-muted);">36 / 36 語</span>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Banner 2: Compact Pre-Footer PR Strip -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="52"
+              height="52"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.75rem;color:var(--ink-muted);">Windows / Android 対応 · 無料プランあり</span>
+              </div>
+              <h3>面白い技術の知識を「自分だけのマインドマップ図鑑」にまとめませんか？ — HisatorNotebook</h3>
+              <p>階層マインドマップ・PDF直接書き込み・広告なし動画メモ・3大AI・317資格試験対策を1つに統合したオールインワン学習ワークスペース。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-vermilion btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Live Visitor Counter Showcase -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">身近な技術の仕組み図鑑</span>
+              <span class="brand-sub">Everyday Tech Atlas</span>
+            </span>
+          </a>
+          <p>
+            JANバーコードの秘密・QRコードの誤り訂正・クレジットカードLuhn検証・紙幣ユーリオン星座・Suica/FeliCa・GPS相対性理論・Wi-Fi/Bluetooth・ノイズキャンセリング・JPEG/MP3・公開鍵暗号・自販機渦電流・CD/エレベーターまで、公開されている人類の知恵を動く実験室とともに解説するWeb図鑑です。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-links-title">クイックリンク</h3>
+          <ul class="footer-links">
+            <li><a href="#encyclopedia">全18技術の仕組み図鑑</a></li>
+            <li><a href="#labs">動く実験室（全6ラボ）</a></li>
+            <li><a href="#matrix">公開規格・比較マトリクス</a></li>
+            <li><a href="#quiz-glossary">技術クイズ20問 ＆ 辞典36語</a></li>
+            <li><a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR) ↗</a></li>
+            <li><a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">制作サイト一覧 ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Live Global Visitor Counter Card -->
+        <div class="visitor-card" aria-label="サイト来客数カウンター">
+          <div class="visitor-card-head">
+            <span class="visitor-card-title">来客数カウンター</span>
+            <span class="vc-live-badge">
+              <span class="vc-dot" id="vc-status-dot"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="visitor-stats">
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">累計来客数</div>
+              <div class="visitor-stat-num" id="footer-visitor-count">...</div>
+            </div>
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">本日の来客</div>
+              <div class="visitor-stat-num" id="footer-today-count">...</div>
+            </div>
+            <div class="visitor-stat-box">
+              <div class="visitor-stat-label">あなたの訪問</div>
+              <div class="visitor-stat-num" id="personal-visit-count">1</div>
+            </div>
+          </div>
+          <p class="visitor-note">
+            集計基準日：<span class="mono" id="vc-today-date">JST</span>。同一セッション内のリロード重複加算を防ぎつつ全訪問者をリアルタイム集計します（Abacus API 連携・オフライン時自動キャッシュ対応）。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 身近な技術の仕組み図鑑 (Everyday Tech Atlas) · Built with Pure HTML/CSS/JS</span>
+        <span>Published on GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tech Deep-Dive Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal-backdrop" hidden>
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-label="技術の詳しい仕組み解説">
+      <div class="detail-modal-head" id="detail-modal-head"></div>
+      <div class="detail-modal-body" id="detail-modal-body"></div>
+      <div class="detail-modal-foot" id="detail-modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Site-Wide Quick Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-modal-input"
+          class="search-modal-input"
+          placeholder="技術・実験室・用語を検索（例：バーコード, 1:1:3:1:1, Suica, 09, 相対論, TOTP）"
+          autocomplete="off"
+        />
+        <button type="button" class="btn btn-ghost btn-xs" id="close-search-btn">ESC</button>
+      </div>
+      <div class="search-modal-results" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./labs.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
