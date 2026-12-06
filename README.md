@@ -1,6 +1,6 @@
 # 身近な技術の仕組み図鑑 — Everyday Tech Atlas
 
-**公開URL（GitHub Pages）**: https://pg-darksan.github.io/everyday-tech-atlas/
+**公開URL（GitHub Pages）**: https://everyday-tech-atlas.hisator-notebook.com/
 
 バーコードの秘密（JAN/EAN-13のパリティ隠し・逆さま読取・チェックディジット）をはじめ、QRコード・Suica/FeliCa・クレジットカードLuhn検証・紙幣ユーリオン星座・GPS相対性理論・ノイズキャンセリング・JPEG/MP3圧縮・公開鍵暗号・自動販売機・CD・エレベーターなど、**世の中の公開されている面白い技術の仕組み**を図解と動く実験室で解き明かすインタラクティブWeb図鑑です。
 
